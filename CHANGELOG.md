@@ -17,10 +17,13 @@ is left out of that text like any other subsection.
 
 ### Internal
 
-- Issues labelled `deferred` are exempt from the stale bot
-  ([#17](https://github.com/eizedev/SpotConnect-Synology/issues/17)). These are known
-  defects parked on purpose, and the bot would otherwise close them 5 days after marking
-  them stale.
+- The stale bot only closes issues labelled `needs-info`, that is issues waiting on the
+  reporter. It had closed tracked work and parked defects
+  ([#37](https://github.com/eizedev/SpotConnect-Synology/issues/37),
+  [#38](https://github.com/eizedev/SpotConnect-Synology/issues/38),
+  [#41](https://github.com/eizedev/SpotConnect-Synology/issues/41)), which are reopened.
+- Dependabot sends minor and patch updates of the GitHub Actions as one pull request, as in
+  AirConnect-Synology; major updates stay separate.
 
 ## [0.20.11-20261017] - 2026-10-17
 
