@@ -10,3 +10,8 @@ updates:
       # release published minutes ago has had no time for anyone else to
       # notice if it is broken or malicious.
       default-days: 7
+    groups:
+      # minor and patch updates of this ecosystem come as one pull request; majors stay separate
+      actions-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
