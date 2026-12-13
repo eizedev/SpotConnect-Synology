@@ -15,6 +15,11 @@ is left out of that text like any other subsection.
 
 ## [Unreleased]
 
+### Added
+
+- **Synology models with the `epyc7003` and `epyc7003ntb` platforms can install the
+  `x86_64` package.** SynoCommunity added the two platform codes for upcoming models.
+
 ### Changed
 
 - **SpotConnect updated from 0.20.11 to 0.21.1.** For UPnP speakers, `spotupnp` now keeps

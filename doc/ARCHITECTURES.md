@@ -10,14 +10,14 @@ majority of Synology devices. Otherwise look your model's platform up on Synolog
 [What kind of CPU does my Synology NAS have?](https://www.synology.com/en-us/knowledgebase/DSM/tutorial/Compatibility_Peripherals/What_kind_of_CPU_does_my_NAS_have)
 page and match it below.
 
-| Package   | Synology platform codes                                                                                                                                                                                                                                           |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `x86_64`  | `x86_64` `x64` `cedarview` `bromolow` `avoton` `braswell` `broadwell` `apollolake` `dockerx64` `epyc7002` `r1000` `r1000nk` `kvmx64` `denverton` `grantley` `broadwellnk` `broadwellnkv2` `broadwellntbap` `v1000` `v1000nk` `geminilake` `geminilakenk` `purley` |
-| `x86`     | `x86` `cedarview` `bromolow` `evansport` `braswell` `broadwell` `dockerx64` `kvmx64` `denverton` `grantley` `broadwellnk` `broadwellntbap`                                                                                                                        |
-| `arm`     | `ipq806x` `armada370` `armadaxp` `armada375` `armada38x` `alpine` `alpine4k` `monaco` `comcerto2k` `hi3535` `dakota` `northstarplus` `hawkeye`                                                                                                                    |
-| `armv5`   | `88f6282` `88f6281` `88f628x`                                                                                                                                                                                                                                     |
-| `aarch64` | `rtd1296` `rtd1619b` `armada37xx` `cypress`                                                                                                                                                                                                                       |
-| `powerpc` | `qoriq` `ppc853x`                                                                                                                                                                                                                                                 |
+| Package   | Synology platform codes                                                                                                                                                                                                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `x86_64`  | `x86_64` `x64` `cedarview` `bromolow` `avoton` `braswell` `broadwell` `apollolake` `dockerx64` `epyc7002` `epyc7003` `epyc7003ntb` `r1000` `r1000nk` `kvmx64` `denverton` `grantley` `broadwellnk` `broadwellnkv2` `broadwellntbap` `v1000` `v1000nk` `geminilake` `geminilakenk` `purley` |
+| `x86`     | `x86` `cedarview` `bromolow` `evansport` `braswell` `broadwell` `dockerx64` `kvmx64` `denverton` `grantley` `broadwellnk` `broadwellntbap`                                                                                                                                                 |
+| `arm`     | `ipq806x` `armada370` `armadaxp` `armada375` `armada38x` `alpine` `alpine4k` `monaco` `comcerto2k` `hi3535` `dakota` `northstarplus` `hawkeye`                                                                                                                                             |
+| `armv5`   | `88f6282` `88f6281` `88f628x`                                                                                                                                                                                                                                                              |
+| `aarch64` | `rtd1296` `rtd1619b` `armada37xx` `cypress`                                                                                                                                                                                                                                                |
+| `powerpc` | `qoriq` `ppc853x`                                                                                                                                                                                                                                                                          |
 
 **Synology Routers (SRM)** run the ARM platforms: `ipq806x` (RT2600ac), `northstarplus`,
 `dakota`, `hawkeye` (WRX560) use the `arm` package; `cypress` (RT6600ax) uses `aarch64`.
@@ -166,7 +166,7 @@ them ever ran DSM 7, which is this package's minimum.
 
 The platform lists come from SynoCommunity's
 [`spksrc`](https://github.com/SynoCommunity/spksrc/blob/master/mk/spksrc.common/archs.mk),
-verified 2026-09-17. They drift as Synology ships new models, and a missing platform code
+verified 2026-12-13. They drift as Synology ships new models, and a missing platform code
 means owners of that model cannot see the package in Package Center at all — the binary
 would run fine, they just never get offered it.
 

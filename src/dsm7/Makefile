@@ -97,7 +97,7 @@ dist/${PKG_ID}-dsm7-${ARCH}-${VERSION}.spk: target/package.tgz target/scripts ta
 	mv target/${PKG_ID}-dsm7-${ARCH}-${VERSION}.spk dist/
 
 # Platform lists verified against SynoCommunity's spksrc
-# (mk/spksrc.common/archs.mk) on 2026-09-17. Re-verify before any release
+# (mk/spksrc.common/archs.mk) on 2026-12-13. Re-verify before any release
 # that bumps the pinned upstream version: a platform code missing here means
 # owners of that model cannot even see the package in Package Center.
 #
@@ -171,13 +171,13 @@ x86-static:
 
 .PHONY: x86_64
 x86_64:
-	$(eval export INFO_ARCH=x86_64 x64 cedarview bromolow avoton braswell broadwell apollolake dockerx64 epyc7002 r1000 r1000nk kvmx64 denverton grantley broadwellnk broadwellnkv2 broadwellntbap v1000 v1000nk geminilake geminilakenk purley)
+	$(eval export INFO_ARCH=x86_64 x64 cedarview bromolow avoton braswell broadwell apollolake dockerx64 epyc7002 epyc7003 epyc7003ntb r1000 r1000nk kvmx64 denverton grantley broadwellnk broadwellnkv2 broadwellntbap v1000 v1000nk geminilake geminilakenk purley)
 	$(eval export INFO_FIRMWARE=7.0-40000)
 	@true
 
 .PHONY: x86_64-static
 x86_64-static:
-	$(eval export INFO_ARCH=x86_64 x64 cedarview bromolow avoton braswell broadwell apollolake dockerx64 epyc7002 r1000 r1000nk kvmx64 denverton grantley broadwellnk broadwellnkv2 broadwellntbap v1000 v1000nk geminilake geminilakenk purley)
+	$(eval export INFO_ARCH=x86_64 x64 cedarview bromolow avoton braswell broadwell apollolake dockerx64 epyc7002 epyc7003 epyc7003ntb r1000 r1000nk kvmx64 denverton grantley broadwellnk broadwellnkv2 broadwellntbap v1000 v1000nk geminilake geminilakenk purley)
 	$(eval export INFO_FIRMWARE=7.0-40000)
 	@true
 
