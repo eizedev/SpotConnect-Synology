@@ -15,6 +15,31 @@ is left out of that text like any other subsection.
 
 ## [Unreleased]
 
+### Changed
+
+- **SpotConnect updated from 0.20.11 to 0.21.1.** For UPnP speakers, `spotupnp` now keeps
+  the volume only on the speaker and Spotify reads it from there, instead of the two
+  keeping separate copies. `spotraop` gains `-e` to encrypt audio by default; the package
+  does not pass it, so encryption stays as `config-raop.xml` sets it (`encryption`, off
+  unless you changed it). Details in the
+  [upstream CHANGELOG](https://github.com/philippe44/SpotConnect/blob/master/CHANGELOG).
+
+### Fixed
+
+- **Spotify Connect's own log lines now go to the package log, at the level you set.** The
+  cspot library inside both programs used to write them, debug lines included, to DSM's
+  general package log in `/var/log/packages`
+  ([#25](https://github.com/eizedev/SpotConnect-Synology/issues/25)). They are now the
+  `cspot` and `bell` logs in `SPOTUPNP_LOGLEVEL` and `SPOTRAOP_LOGLEVEL`.
+
+### Known issues
+
+- **Sonos speakers still appear a second time through `spotraop`**, as
+  `Sonos-XXXXXXXXXXXX+`. Upstream 0.21 can exclude AirPlay devices by host name, but the
+  option checks the wrong list
+  ([SpotConnect#93](https://github.com/philippe44/SpotConnect/issues/93)). Until that is
+  fixed, set `SPOTRAOP_ENABLED=0` if all your AirPlay receivers are Sonos.
+
 ### Internal
 
 - The stale bot only closes issues labelled `needs-info`, that is issues waiting on the

@@ -143,8 +143,10 @@ other brands with Spotify built in, add a token from their model name to the sam
 [CONFIG.md](CONFIG.md#sonos-speakers-are-skipped-by-default).
 
 **`Sonos-XXXXXXXXXXXX+` and similar** — `spotraop` bridging a Sonos over AirPlay 2, named
-after its host name. The Sonos filter cannot catch these. If all your AirPlay receivers are
-Sonos, set `SPOTRAOP_ENABLED=0`.
+after its host name. The Sonos filter covers `spotupnp` only, and `spotraop` cannot skip
+these yet because of an upstream bug
+([SpotConnect#93](https://github.com/philippe44/SpotConnect/issues/93)). If all your
+AirPlay receivers are Sonos, set `SPOTRAOP_ENABLED=0`.
 
 **`Living Room+` once in the device list and once under Bluetooth and AirPlay** — the second
 one is AirConnect's AirPlay output, which uses the same `+` suffix. See the README on how
