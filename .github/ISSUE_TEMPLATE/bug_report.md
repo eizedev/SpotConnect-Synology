@@ -31,11 +31,12 @@ assignees: eizedev
 ## Log
 
 <!--
-Set SPOTUPNP_LOGLEVEL="all=debug" (or SPOTRAOP_LOGLEVEL) in
+Set SPOTUPNP_LOGLEVEL="upnp=debug" (or SPOTRAOP_LOGLEVEL="raop=debug") in
 /var/packages/SpotConnect/target/spotconnect.conf, restart the package, reproduce,
 then attach the relevant part of `synopkg log SpotConnect`.
 
-Please check the log for anything you would rather not publish before pasting it.
+The log names the tracks you play and the addresses they stream from. Please
+check it for anything you would rather not publish before pasting it.
 -->
 
 ## Anything else

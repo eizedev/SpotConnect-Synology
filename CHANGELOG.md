@@ -15,18 +15,13 @@ is left out of that text like any other subsection.
 
 ## [Unreleased]
 
-### Added
-
-- **Synology models with the `epyc7003` and `epyc7003ntb` platforms can install the
-  `x86_64` package.** SynoCommunity added the two platform codes for upcoming models.
-
 ### Changed
 
-- **SpotConnect updated from 0.20.11 to 0.21.1.** For UPnP speakers, `spotupnp` now keeps
-  the volume only on the speaker and Spotify reads it from there, instead of the two
-  keeping separate copies. `spotraop` gains `-e` to encrypt audio by default; the package
-  does not pass it, so encryption stays as `config-raop.xml` sets it (`encryption`, off
-  unless you changed it). Details in the
+- **SpotConnect 0.21.1: Spotify reads a UPnP speaker's volume from the speaker itself.**
+  Updated from 0.20.11. `spotupnp` no longer keeps a second copy of the volume next to the
+  speaker's own. `spotraop` gains `-e` to encrypt audio by default; the package does not
+  pass it, so encryption stays as `config-raop.xml` sets it (`encryption`, off unless you
+  changed it). Details in the
   [upstream CHANGELOG](https://github.com/philippe44/SpotConnect/blob/master/CHANGELOG).
 
 ### Fixed
@@ -36,6 +31,11 @@ is left out of that text like any other subsection.
   general package log in `/var/log/packages`
   ([#25](https://github.com/eizedev/SpotConnect-Synology/issues/25)). They are now the
   `cspot` and `bell` logs in `SPOTUPNP_LOGLEVEL` and `SPOTRAOP_LOGLEVEL`.
+
+### Added
+
+- **Synology models with the `epyc7003` and `epyc7003ntb` platforms can install the
+  `x86_64` package.** SynoCommunity added the two platform codes for upcoming models.
 
 ### Known issues
 

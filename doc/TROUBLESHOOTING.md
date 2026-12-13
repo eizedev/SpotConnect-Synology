@@ -8,8 +8,13 @@ synopkg log SpotConnect        # where the log is
 ```
 
 The log lives at `/var/packages/SpotConnect/target/log/spotconnect.log`. Raise verbosity
-with `SPOTUPNP_LOGLEVEL="all=debug"` in
-`/var/packages/SpotConnect/target/spotconnect.conf`, then restart the package.
+in `/var/packages/SpotConnect/target/spotconnect.conf`, then restart the package:
+`SPOTUPNP_LOGLEVEL="upnp=debug"` for speakers that do not show up or do not play,
+`all=debug` only when asked for it, because it adds every message of the Spotify
+connection (the `cspot` and `bell` logs).
+
+The log names the tracks you play and the addresses they stream from. Look through it
+before you post it anywhere.
 
 ## No speakers appear in the Spotify app
 
@@ -200,7 +205,7 @@ Please include:
 - Your NAS or router model and DSM/SRM version
 - Which `.spk` you installed, including whether it was the `-static` one
 - The make and model of the speaker
-- The relevant part of the log with `SPOTUPNP_LOGLEVEL="all=debug"` set
+- The relevant part of the log with `SPOTUPNP_LOGLEVEL="upnp=debug"` set
 - Whether the same speaker works from the Spotify desktop app directly, if it is capable
   of that
 
