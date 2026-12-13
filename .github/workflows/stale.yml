@@ -26,6 +26,7 @@ jobs:
           stale-pr-label: "no-pr-activity"
           days-before-stale: 30
           days-before-close: 5
+          days-before-pr-stale: 45
           # Never auto-close PRs. The stale-pr-message above says so
           # explicitly, because promising a closure that never happens is
           # exactly the kind of thing that erodes trust in a bot.
