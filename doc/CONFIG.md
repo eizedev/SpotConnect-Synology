@@ -66,10 +66,9 @@ token anywhere in the model name.
 
 This covers `spotupnp` only. Sonos speakers with AirPlay 2 are still bridged by `spotraop`
 and show up under their host name, such as `Sonos-XXXXXXXXXXXX+`. `spotraop` has an option
-to exclude devices by name or host name (`-n`), but in the bundled version it checks the
-model list (`-m`) instead, so it cannot skip them yet
-([SpotConnect#93](https://github.com/philippe44/SpotConnect/issues/93)). If all your
-AirPlay receivers are Sonos, switch `spotraop` off (`SPOTRAOP_ENABLED=0`).
+to exclude devices by name or host name (`-n`), but the package does not pass it, so they
+are not skipped. If all your AirPlay receivers are Sonos, switch `spotraop` off
+(`SPOTRAOP_ENABLED=0`).
 
 ## The two programs are not interchangeable
 

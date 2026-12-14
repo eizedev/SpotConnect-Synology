@@ -17,11 +17,11 @@ is left out of that text like any other subsection.
 
 ### Changed
 
-- **SpotConnect 0.21.1: Spotify reads a UPnP speaker's volume from the speaker itself.**
+- **SpotConnect 0.21.2: Spotify reads a UPnP speaker's volume from the speaker itself.**
   Updated from 0.20.11. `spotupnp` no longer keeps a second copy of the volume next to the
-  speaker's own. `spotraop` gains `-e` to encrypt audio by default; the package does not
-  pass it, so encryption stays as `config-raop.xml` sets it (`encryption`, off unless you
-  changed it). Details in the
+  speaker's own. `spotraop` fixes several volume and mute cases. It also gains `-e` to
+  encrypt audio by default; the package does not pass it, so encryption stays as
+  `config-raop.xml` sets it (`encryption`, off unless you changed it). Details in the
   [upstream CHANGELOG](https://github.com/philippe44/SpotConnect/blob/master/CHANGELOG).
 
 ### Fixed
@@ -40,10 +40,9 @@ is left out of that text like any other subsection.
 ### Known issues
 
 - **Sonos speakers still appear a second time through `spotraop`**, as
-  `Sonos-XXXXXXXXXXXX+`. Upstream 0.21 can exclude AirPlay devices by host name, but the
-  option checks the wrong list
-  ([SpotConnect#93](https://github.com/philippe44/SpotConnect/issues/93)). Until that is
-  fixed, set `SPOTRAOP_ENABLED=0` if all your AirPlay receivers are Sonos.
+  `Sonos-XXXXXXXXXXXX+`. Upstream's `spotraop` can now exclude AirPlay devices by name or
+  host name (`-n`), but the package does not pass that option yet. Set
+  `SPOTRAOP_ENABLED=0` if all your AirPlay receivers are Sonos.
 
 ### Internal
 
