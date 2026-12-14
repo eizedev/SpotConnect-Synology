@@ -35,7 +35,8 @@ included.
    [Architectures](https://spotconnect-synology.eize.dev/architectures/).
 2. In **Package Center**, click **Manual Install**, upload the file and follow the wizard.
 3. Open Spotify: your speakers appear with a `+`, such as `Living Room+`. Play to each
-   one once so it stays signed in.
+   one once so it stays signed in. The NAS and the speakers must share one layer-2
+   network: discovery does not cross VLANs or guest networks.
 
 Step by step, with screenshots: [Install](https://spotconnect-synology.eize.dev/install/).
 
@@ -45,8 +46,10 @@ Step by step, with screenshots: [Install](https://spotconnect-synology.eize.dev/
 - [SpotConnect or AirConnect](https://spotconnect-synology.eize.dev/airconnect/) — how the two differ, and running both
 - [Spotify sign-ins](https://spotconnect-synology.eize.dev/sign-ins/) — no password, and how to sign in again
 - [Configuration](https://spotconnect-synology.eize.dev/configuration/) — every setting and upstream's `config.xml`
-- [Troubleshooting](https://spotconnect-synology.eize.dev/troubleshooting/) and [Known limitations](https://spotconnect-synology.eize.dev/limitations/)
-- [Building the package](https://spotconnect-synology.eize.dev/build/) and [Packaging conventions](https://spotconnect-synology.eize.dev/conventions/)
+- [Troubleshooting](https://spotconnect-synology.eize.dev/troubleshooting/)
+- [Known limitations](https://spotconnect-synology.eize.dev/limitations/) — Spotify Premium probably required
+- [Building the package](https://spotconnect-synology.eize.dev/build/) and
+  [Packaging conventions](https://spotconnect-synology.eize.dev/conventions/)
 
 ## License
 

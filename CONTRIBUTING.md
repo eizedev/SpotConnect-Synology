@@ -31,12 +31,23 @@ Both validators are dependency-free and need no Synology device. What they canno
 you is whether the thing actually works, which is why real-hardware testing is called out
 separately in the PR template.
 
+## Documentation
+
+The website is built from `docs/` with [Zensical](https://zensical.org/) and the shared
+design from [eizedev/brand](https://github.com/eizedev/brand) (`docs-site/`); the `docs.yml`
+workflow builds every pull request and publishes `main`. To preview a change, copy
+`docs-site/site.css` from eizedev/brand to `docs/assets/site.css`, then run:
+
+```sh
+uv run --no-project --with-requirements <brand>/docs-site/requirements.txt zensical serve
+```
+
 ## Conventions
 
 Packaging conventions are shared with the sibling project
 [AirConnect-Synology](https://github.com/eizedev/AirConnect-Synology/blob/HEAD/doc/CONVENTIONS.md);
-[Packaging conventions](https://spotconnect-synology.eize.dev/conventions/) records where this repository deliberately
-departs from them, and why. The short version:
+[Packaging conventions](https://spotconnect-synology.eize.dev/conventions/) records where this
+repository deliberately departs from them, and why. The short version:
 
 - **Conventional Commits**: `feat:`, `fix:`, `docs:`, `ci:`, `build:`, `test:`, `chore:`.
   Scopes used here are `dsm7`, `ci`, `doc`, `pkg`.
@@ -52,7 +63,8 @@ departs from them, and why. The short version:
 **`spotupnp` and `spotraop` are not interchangeable.** The same option letter means
 different things in each — `-l` is flow mode in one and Apple TV pairing in the other,
 `-b` takes a port in one but not the other, `-g` exists in one only. Never share an
-argument builder between them. See [Configuration](https://spotconnect-synology.eize.dev/configuration/#the-two-programs-are-not-interchangeable).
+argument builder between them. See
+[Configuration](https://spotconnect-synology.eize.dev/configuration/#the-two-programs-are-not-interchangeable).
 
 **DSM and SRM differ in ways that are not obvious.** Which `ps` invocation lists all
 processes, which column holds the PID, and whether the command line is truncated all vary

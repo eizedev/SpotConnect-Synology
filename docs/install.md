@@ -1,5 +1,15 @@
 # Install
 
+## Before you start
+
+- **DSM 7 or newer** on a NAS. Synology Routers and other 32-bit ARM devices on an older
+  kernel cannot run it yet; see [Known limitations](limitations.md#older-32-bit-arm-devices-cannot-run-it-yet).
+- **Spotify Premium**, probably; a free account has not been tested
+  ([Known limitations](limitations.md#spotify-premium-is-probably-required)).
+- **The NAS and the speakers on the same layer-2 network**: discovery is
+  multicast and does not cross VLANs, subnets or most guest networks
+  ([Troubleshooting](troubleshooting.md#no-speakers-appear-in-the-spotify-app)).
+
 ## Which package do I need?
 
 1. Look up your device's CPU architecture on Synology's
@@ -9,17 +19,10 @@
 2. Download the matching `SpotConnect-dsm7-<architecture>-<version>.spk` from the
    [latest release](https://github.com/eizedev/SpotConnect-Synology/releases/latest).
 
-The packages need **DSM 7 or newer**. [Architectures](architectures.md) has the full
-list of platform codes, the Synology Routers, and the `-static` variant.
-
-!!! note "Older DSM releases are covered"
-
-    SpotConnect needs a newer C++ library than older DSM releases ship. For `x86_64`, `x86`
-    and `aarch64` the package brings its own and switches to it automatically when
-    needed — verified on a DS415+ running DSM 7.1.1. **Synology Routers and other 32-bit
-    ARM devices on an older kernel cannot run it yet**; that depends on an upstream fix
-    ([SpotConnect#78](https://github.com/philippe44/SpotConnect/issues/78)). The package
-    checks at start and tells you in plain words if your device is affected.
+[Architectures](architectures.md) has the full list of platform codes and explains the
+`-static` variant. Older DSM 7 releases are covered: the package brings the newer C++
+library SpotConnect needs and switches to it by itself. If your device cannot run it, the
+package says so in plain words when it starts.
 
 ## Install the package
 
@@ -51,8 +54,8 @@ Then open Spotify, play something to your speaker once, and you are done — see
 
 **If it will not start**, the package says why in Package Center and in its own log,
 rather than leaving you with "Failed to start". The most likely reason on an older device
-is covered under [Which package do I need?](#which-package-do-i-need). Everything else is
-in [Troubleshooting](troubleshooting.md).
+is in [Architectures](architectures.md#which-variant-and-what-the-package-does-for-older-dsm).
+Everything else is in [Troubleshooting](troubleshooting.md).
 
 ## Logs
 
