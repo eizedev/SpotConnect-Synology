@@ -8,8 +8,13 @@ synopkg log SpotConnect        # where the log is
 ```
 
 The log lives at `/var/packages/SpotConnect/target/log/spotconnect.log`. Raise verbosity
-with `SPOTUPNP_LOGLEVEL="all=debug"` in
-`/var/packages/SpotConnect/target/spotconnect.conf`, then restart the package.
+in `/var/packages/SpotConnect/target/spotconnect.conf`, then restart the package:
+`SPOTUPNP_LOGLEVEL="upnp=debug"` for speakers that do not show up or do not play,
+`all=debug` only when asked for it, because it adds every message of the Spotify
+connection (the `cspot` and `bell` logs).
+
+The log names the tracks you play and the addresses they stream from. Look through it
+before you post it anywhere.
 
 ## No speakers appear in the Spotify app
 
@@ -143,8 +148,9 @@ other brands with Spotify built in, add a token from their model name to the sam
 [CONFIG.md](CONFIG.md#sonos-speakers-are-skipped-by-default).
 
 **`Sonos-XXXXXXXXXXXX+` and similar** — `spotraop` bridging a Sonos over AirPlay 2, named
-after its host name. The Sonos filter cannot catch these. If all your AirPlay receivers are
-Sonos, set `SPOTRAOP_ENABLED=0`.
+after its host name. The Sonos filter covers `spotupnp` only; the package does not pass
+`spotraop` an exclusion list. If all your AirPlay receivers are Sonos, set
+`SPOTRAOP_ENABLED=0`.
 
 **`Living Room+` once in the device list and once under Bluetooth and AirPlay** — the second
 one is AirConnect's AirPlay output, which uses the same `+` suffix. See the README on how
@@ -198,7 +204,7 @@ Please include:
 - Your NAS or router model and DSM/SRM version
 - Which `.spk` you installed, including whether it was the `-static` one
 - The make and model of the speaker
-- The relevant part of the log with `SPOTUPNP_LOGLEVEL="all=debug"` set
+- The relevant part of the log with `SPOTUPNP_LOGLEVEL="upnp=debug"` set
 - Whether the same speaker works from the Spotify desktop app directly, if it is capable
   of that
 

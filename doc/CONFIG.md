@@ -36,18 +36,18 @@ either.
 | `SPOTUPNP_RATE`               | `320`                 | Spotify bitrate: `96`, `160` or `320`. Upstream defaults to 160.                                                         |
 | `SPOTUPNP_NAME_FORMAT`        | `%s+`                 | Device naming. C format string, `%s` is the speaker's own name.                                                          |
 | `SPOTUPNP_EXCLUDE_MODELS`     | `Sonos`               | Comma-separated tokens; a speaker whose UPnP model name contains one is skipped. Empty bridges every speaker. See below. |
-| `SPOTUPNP_LOGLEVEL`           | `all=info`            | `<log>=<level>`; logs `all`, `main`, `util`, `upnp`; levels `error`, `warn`, `info`, `debug`, `sdebug`.                  |
+| `SPOTUPNP_LOGLEVEL`           | `all=info`            | `<log>=<level>`; logs `all`, `main`, `util`, `upnp`, `cspot`, `bell`; levels `error`, `warn`, `info`, `debug`, `sdebug`. |
 
 ### `spotraop` (AirPlay receivers)
 
-| Key                    | Default     | Meaning                                              |
-| ---------------------- | ----------- | ---------------------------------------------------- |
-| `SPOTRAOP_ENABLED`     | `1`         | Run this bridge at all.                              |
-| `SPOTRAOP_PORTRANGE`   | `49430:128` | `start:count` for HTTP/RTP ports.                    |
-| `SPOTRAOP_CODEC`       | `alac`      | `alac` or `pcm`. This bridge takes no other formats. |
-| `SPOTRAOP_RATE`        | `320`       | Spotify bitrate.                                     |
-| `SPOTRAOP_NAME_FORMAT` | `%s+`       | Device naming.                                       |
-| `SPOTRAOP_LOGLEVEL`    | `all=info`  | Logs here are `all`, `main`, `util`, `raop`.         |
+| Key                    | Default     | Meaning                                                       |
+| ---------------------- | ----------- | ------------------------------------------------------------- |
+| `SPOTRAOP_ENABLED`     | `1`         | Run this bridge at all.                                       |
+| `SPOTRAOP_PORTRANGE`   | `49430:128` | `start:count` for HTTP/RTP ports.                             |
+| `SPOTRAOP_CODEC`       | `alac`      | `alac` or `pcm`. This bridge takes no other formats.          |
+| `SPOTRAOP_RATE`        | `320`       | Spotify bitrate.                                              |
+| `SPOTRAOP_NAME_FORMAT` | `%s+`       | Device naming.                                                |
+| `SPOTRAOP_LOGLEVEL`    | `all=info`  | Logs here are `all`, `main`, `util`, `raop`, `cspot`, `bell`. |
 
 Note there is no `SPOTRAOP_PORT`: `spotraop` binds to an address only, with no port of
 its own, unlike `spotupnp`.
@@ -65,9 +65,10 @@ token anywhere in the model name.
 - **To skip more**, add tokens: `SPOTUPNP_EXCLUDE_MODELS="Sonos,SoundTouch"`.
 
 This covers `spotupnp` only. Sonos speakers with AirPlay 2 are still bridged by `spotraop`
-and show up under their host name, such as `Sonos-XXXXXXXXXXXX+`: their AirPlay
-announcement carries no "Sonos" that the filter could match. If all your AirPlay receivers
-are Sonos, switch `spotraop` off (`SPOTRAOP_ENABLED=0`).
+and show up under their host name, such as `Sonos-XXXXXXXXXXXX+`. `spotraop` has an option
+to exclude devices by name or host name (`-n`), but the package does not pass it, so they
+are not skipped ([#54](https://github.com/eizedev/SpotConnect-Synology/issues/54)). If all your AirPlay receivers are Sonos, switch `spotraop` off
+(`SPOTRAOP_ENABLED=0`).
 
 ## The two programs are not interchangeable
 
@@ -132,7 +133,9 @@ Useful options that this package does not surface as its own keys, set in
   a track from the beginning when you press pause.
 - `remove_timeout` — set `-1` to stop players being dropped from the list prematurely.
 - `encryption` (`spotraop`) — required by many software AirPlay receivers and cheap
-  clones, which will silently refuse to stream without it.
+  clones, which will silently refuse to stream without it. Off by default.
+  Upstream's `-e` option would turn it on, but the package does not pass it: set
+  `encryption` to `1` here instead, globally or in one speaker's `<device>` block.
 - `alac_encode` (`spotraop`) — ALAC versus raw PCM.
 - `artwork` — a fixed image to show on the player in flow mode.
 - **Per-device sections**, which is the real reason to go here: every common option can be

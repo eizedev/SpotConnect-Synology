@@ -228,8 +228,9 @@ rather than leaving you with "Failed to start". The most likely reason on an old
 is covered under [Which package do I need?](#which-package-do-i-need).
 
 **Logs:** `synopkg log SpotConnect`, or read
-`/var/packages/SpotConnect/target/log/spotconnect.log` over SSH. The log rotates at 50 MB
-and one backup is kept.
+`/var/packages/SpotConnect/target/log/spotconnect.log` over SSH. Each time the package starts,
+it moves a log over 50 MB to a single backup. Between starts the log keeps growing, faster
+at a debug level.
 
 ### Uninstalling
 
