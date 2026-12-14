@@ -41,7 +41,8 @@ is left out of that text like any other subsection.
 
 - **Sonos speakers still appear a second time through `spotraop`**, as
   `Sonos-XXXXXXXXXXXX+`. Upstream's `spotraop` can now exclude AirPlay devices by name or
-  host name (`-n`), but the package does not pass that option yet. Set
+  host name (`-n`), but the package does not pass that option yet
+  ([#54](https://github.com/eizedev/SpotConnect-Synology/issues/54)). Set
   `SPOTRAOP_ENABLED=0` if all your AirPlay receivers are Sonos.
 
 ### Internal
