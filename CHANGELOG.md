@@ -15,6 +15,8 @@ is left out of that text like any other subsection.
 
 ## [Unreleased]
 
+## [0.21.2-20261214] - 2026-12-14
+
 ### Changed
 
 - **SpotConnect 0.21.2: Spotify reads a UPnP speaker's volume from the speaker itself.**
