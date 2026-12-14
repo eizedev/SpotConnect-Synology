@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spotconnect-synology.eize.dev/sitemap.xml

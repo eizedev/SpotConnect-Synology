@@ -7,6 +7,10 @@ dist-*/
 src/dsm7/bin/**
 src/dsm7/libstdcxx/
 
+# Documentation website build output and the design copied in by the build
+site/
+docs/assets/site.css
+
 # Local AI assistant config/memory - must never be published in this public repo
 CLAUDE.md
 CLAUDE.local.md

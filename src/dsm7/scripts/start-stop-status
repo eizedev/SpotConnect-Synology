@@ -128,7 +128,7 @@ prepare_credentials() {
 # paste into support threads.
 #
 # This also gives the file the documentation points at something to point
-# at: doc/CONFIG.md tells people to edit these for per-device settings.
+# at: docs/configuration.md tells people to edit these for per-device settings.
 ensure_configs() {
     for _pair in "spotupnp:${CONFIG_UPNP}" "spotraop:${CONFIG_RAOP}"; do
         _root="${_pair%%:*}"

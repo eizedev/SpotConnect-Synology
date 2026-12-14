@@ -22,7 +22,7 @@ either.
 | Key                               | Default             | Meaning                                                                                                        |
 | --------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `SYNO_IP`                         | detected at install | Address both programs bind to. Change it if your NAS has several interfaces and discovery picks the wrong one. |
-| `SPOTCONNECT_CREDENTIALS_ENABLED` | `1`                 | Store reusable Spotify sign-ins. Set to `0` to stay in local-discovery-only mode. See the README.              |
+| `SPOTCONNECT_CREDENTIALS_ENABLED` | `1`                 | Store reusable Spotify sign-ins. Set to `0` to stay in local-discovery-only mode. See [Spotify sign-ins](sign-ins.md). |
 
 ### `spotupnp` (UPnP/DLNA speakers)
 
@@ -162,7 +162,7 @@ That discovers your players, writes the file and exits. Copy the parts you need 
 
 **The credentials directory.** Its path is derived, not read from the config, because a
 settable path invites pointing it at a shared folder — and reusable Spotify tokens must
-never sit in one. See the README for the full reasoning.
+never sit in one. See [Spotify sign-ins](sign-ins.md#where-the-tokens-are-kept) for the full reasoning.
 
 **Spotify username and password.** Upstream accepts `-U`/`-P`; this package does not
 expose them. Anything on a process's command line is readable by every local user through

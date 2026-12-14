@@ -42,7 +42,7 @@ if [ "$SYNOPKG_PKG_STATUS" = "INSTALL" ]; then
     # the same NAS: airupnp defaults to UPnP port 49154 with HTTP range
     # 49155:128 (so 49155-49282). These start well above that. spotupnp's
     # UPnP port must also be above pupnp's own default of 49152.
-    # PROVISIONAL, pending hardware verification (see doc/): SPOTUPNP_CODEC,
+    # PROVISIONAL, pending hardware verification (see docs/configuration.md): SPOTUPNP_CODEC,
     # SPOTUPNP_CONTENTLENGTH_MODE and the rate of 320 are the values we
     # expect to be right, not values measured on a device yet.
     # SPOTUPNP_EXCLUDE_MODELS hides Sonos speakers, which have Spotify Connect

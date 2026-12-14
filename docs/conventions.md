@@ -76,10 +76,10 @@ that does not sort above the pinned one, opens the bump pull request with a warn
 name: changelog links use `blob/HEAD`, which resolves to whichever branch a repository
 calls its default.
 
-**An extra document, `doc/OVERVIEW.md`.** What AirConnect does is clear from one sentence.
-What a Spotify Connect bridge does, and why you might want one when your speakers already
-appear in the Spotify app via AirConnect, is not — so the reasoning gets its own page
-instead of a longer README.
+**An extra page, [SpotConnect or AirConnect](airconnect.md).** What AirConnect does is clear
+from one sentence. What a Spotify Connect bridge does, and why you might want one when your
+speakers already appear in the Spotify app via AirConnect, is not — so the reasoning gets its
+own page instead of a longer README.
 
 ## Not differences, just gaps
 

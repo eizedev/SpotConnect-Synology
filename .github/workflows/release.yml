@@ -231,7 +231,7 @@ jobs:
 
             Upstream SpotConnect ${{ steps.upstream.outputs.version }} changes: see the [SpotConnect CHANGELOG](https://github.com/philippe44/SpotConnect/blob/master/CHANGELOG).
 
-            **Which file do I need?** See [doc/ARCHITECTURES.md](https://github.com/eizedev/SpotConnect-Synology/blob/main/doc/ARCHITECTURES.md) - and note that older DSM releases and Synology routers may need the `-static` build, or may not be able to run this version at all.
+            **Which file do I need?** See [Architectures](https://spotconnect-synology.eize.dev/architectures/) - and note that older DSM releases and Synology routers may need the `-static` build, or may not be able to run this version at all.
 
             Verify a download against `SHA256SUMS` before installing:
             `sha256sum -c SHA256SUMS --ignore-missing`

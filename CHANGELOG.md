@@ -15,6 +15,13 @@ is left out of that text like any other subsection.
 
 ## [Unreleased]
 
+### Internal
+
+- The documentation moves to a website, [spotconnect-synology.eize.dev](https://spotconnect-synology.eize.dev/),
+  built from `docs/` with Zensical by the new `docs.yml` workflow. The pages from `doc/` move
+  to `docs/`, the README's sections move onto the site's pages, and the README keeps a short
+  introduction, the install steps and links to the site.
+
 ## [0.21.2-20261214] - 2026-12-14
 
 ### Changed

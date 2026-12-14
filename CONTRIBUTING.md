@@ -18,7 +18,7 @@ If you cannot tell, open it here.
 
 ## Building and testing
 
-See [doc/BUILD.md](doc/BUILD.md). In short:
+See [Building the package](https://spotconnect-synology.eize.dev/build/) ([source](docs/build.md)). In short:
 
 ```sh
 cd src/dsm7
@@ -35,7 +35,7 @@ separately in the PR template.
 
 Packaging conventions are shared with the sibling project
 [AirConnect-Synology](https://github.com/eizedev/AirConnect-Synology/blob/HEAD/doc/CONVENTIONS.md);
-[doc/CONVENTIONS.md](doc/CONVENTIONS.md) records where this repository deliberately
+[Packaging conventions](https://spotconnect-synology.eize.dev/conventions/) records where this repository deliberately
 departs from them, and why. The short version:
 
 - **Conventional Commits**: `feat:`, `fix:`, `docs:`, `ci:`, `build:`, `test:`, `chore:`.
@@ -52,7 +52,7 @@ departs from them, and why. The short version:
 **`spotupnp` and `spotraop` are not interchangeable.** The same option letter means
 different things in each — `-l` is flow mode in one and Apple TV pairing in the other,
 `-b` takes a port in one but not the other, `-g` exists in one only. Never share an
-argument builder between them. See [doc/CONFIG.md](doc/CONFIG.md).
+argument builder between them. See [Configuration](https://spotconnect-synology.eize.dev/configuration/#the-two-programs-are-not-interchangeable).
 
 **DSM and SRM differ in ways that are not obvious.** Which `ps` invocation lists all
 processes, which column holds the PID, and whether the command line is truncated all vary

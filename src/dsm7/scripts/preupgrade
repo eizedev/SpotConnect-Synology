@@ -42,7 +42,7 @@ if [ -d "${SYNOPKG_PKGDEST}/credentials" ]; then
 fi
 
 # The upstream XML configs. start-stop-status creates them, and
-# doc/CONFIG.md tells people to edit them for per-device settings - so they
+# docs/configuration.md tells people to edit them for per-device settings - so they
 # are settings too, and treated like spotconnect.conf.
 for f in config-upnp.xml config-raop.xml; do
     if [ -f "${SYNOPKG_PKGDEST}/${f}" ]; then
