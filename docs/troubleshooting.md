@@ -112,7 +112,7 @@ Try, in `spotconnect.conf`, restarting after each change:
 
 If a player restarts the track from the beginning whenever you press pause, it is
 re-requesting the whole resource. Set `use_filecache` in `config-upnp.xml` (see
-[CONFIG.md](CONFIG.md)) so the track is buffered on disk, and combine it with
+[Configuration](configuration.md#things-only-upstreams-configxml-can-do)) so the track is buffered on disk, and combine it with
 `SPOTUPNP_CONTENTLENGTH_MODE=0`.
 
 ## Audio stutters on an older NAS
@@ -124,7 +124,7 @@ playback.
 ## A speaker stopped working after I changed Spotify accounts
 
 The stored sign-in belongs to the old account. Clear it and let a new one be issued — see
-[Spotify sign-ins](../README.md#spotify-sign-ins) in the README for the three ways to do
+[Spotify sign-ins](sign-ins.md#sign-in-again) for the three ways to do
 that. Afterwards, play to the speaker once from the new account.
 
 ## An AirPlay receiver refuses to play
@@ -135,7 +135,7 @@ silently decline without it. Set `encryption` to `1` in `config-raop.xml`.
 For an **Apple TV** you need a one-time pairing key. Run `spotraop` interactively with
 `-l` and follow the prompts; it writes a `<raop_credentials>` value to use afterwards.
 Note that `-l` means something completely different in `spotupnp` — see
-[CONFIG.md](CONFIG.md).
+[Configuration](configuration.md#the-two-programs-are-not-interchangeable).
 
 ## The same speaker appears twice in Spotify
 
@@ -145,7 +145,7 @@ Two different things produce this, and only one of them needs fixing.
 Spotify Connect, the `+` one comes from this package. For Sonos, `spotupnp` skips them by
 default (`SPOTUPNP_EXCLUDE_MODELS="Sonos"`); if you see this for Sonos, check that key. For
 other brands with Spotify built in, add a token from their model name to the same key; see
-[CONFIG.md](CONFIG.md#sonos-speakers-are-skipped-by-default).
+[Configuration](configuration.md#sonos-speakers-are-skipped-by-default).
 
 **`Sonos-XXXXXXXXXXXX+` and similar** — `spotraop` bridging a Sonos over AirPlay 2, named
 after its host name. The Sonos filter covers `spotupnp` only; the package does not pass
@@ -153,8 +153,8 @@ after its host name. The Sonos filter covers `spotupnp` only; the package does n
 `SPOTRAOP_ENABLED=0`.
 
 **`Living Room+` once in the device list and once under Bluetooth and AirPlay** — the second
-one is AirConnect's AirPlay output, which uses the same `+` suffix. See the README on how
-the two differ.
+one is AirConnect's AirPlay output, which uses the same `+` suffix. See
+[SpotConnect or AirConnect](airconnect.md) on how the two differ.
 
 **`Living Room+` twice** — SpotConnect is running on two machines on the same network,
 for example two NAS. Each one finds the same speakers and announces its own Spotify Connect

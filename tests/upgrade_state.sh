@@ -1,7 +1,7 @@
 #!/bin/sh
 # Simulate what an update does to an existing installation's settings.
 #
-# Carried over from AirConnect-Synology, whose doc/CONVENTIONS.md ("Updates")
+# Carried over from AirConnect-Synology, whose docs/development/conventions.md ("Updates")
 # holds the rule this checks: an update works out what an installation is
 # doing from the device, keeps what it cannot determine, and refuses rather
 # than continue with settings it could not carry over. This runs preupgrade,

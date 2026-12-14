@@ -36,5 +36,5 @@ ls -1 dist/*.spk
 
 echo
 echo "To install one on a Synology device from the command line, pick the package"
-echo "matching your model (see doc/ARCHITECTURES.md):"
+echo "matching your model (see https://spotconnect-synology.eize.dev/architectures/):"
 echo "  sudo synopkg install <one of the files above>"

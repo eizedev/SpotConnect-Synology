@@ -156,7 +156,7 @@ jobs:
             echo "**Linux architectures in this upstream release:**"
             echo "\`${ARCH_LIST}\`"
             echo
-            echo "If that list changed, check \`src/dsm7/Makefile\` and \`doc/ARCHITECTURES.md\`"
+            echo "If that list changed, check \`src/dsm7/Makefile\` and \`docs/architectures.md\`"
             echo "before merging."
             echo
             echo "<details>"

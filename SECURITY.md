@@ -60,7 +60,7 @@ package directory.
 **Upstream binaries are pinned and checksummed.** `upstream.json` records the release tag
 and the SHA256 of the release asset, and the build verifies it after download. The
 binaries are not built from source, for the reason given in
-[doc/BUILD.md](doc/BUILD.md#why-the-binaries-are-not-built-here); if you consider that
+[Building the package](https://spotconnect-synology.eize.dev/build/#why-the-binaries-are-not-built-here); if you consider that
 itself a supply-chain concern, it is a fair one to raise.
 
 ## Supported versions

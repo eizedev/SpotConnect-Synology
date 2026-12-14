@@ -13,7 +13,8 @@ than laziness — see [below](#why-the-binaries-are-not-built-here).
 
 ## Getting the binaries
 
-The pinned upstream release is recorded in [`upstream.json`](../upstream.json): `tag` is
+The pinned upstream release is recorded in
+[`upstream.json`](https://github.com/eizedev/SpotConnect-Synology/blob/main/upstream.json): `tag` is
 the release the files come from, `asset` the zip in it, and `sha256` its checksum. The
 commands below read all three from there, so there is nothing to fill in.
 
@@ -72,7 +73,9 @@ cd src/dsm7 && make shellcheck          # installer scripts and build.sh
 ../../tests/validate_elf.py --arch x86_64 bin/spotupnp-linux-x86_64 bin/spotraop-linux-x86_64
 ```
 
-See [`tests/README.md`](../tests/README.md) for what each validator covers and, just as
+See
+[`tests/README.md`](https://github.com/eizedev/SpotConnect-Synology/blob/main/tests/README.md)
+for what each validator covers and, just as
 importantly, what it cannot tell you.
 
 ## Installing a local build
@@ -113,7 +116,7 @@ build itself; note that it pulls several submodules including `cspot`.
    asset.
 2. Re-download and re-extract the binaries.
 3. Re-check the architecture matrix against SynoCommunity's `spksrc` — see
-   [ARCHITECTURES.md](ARCHITECTURES.md#keeping-this-list-current). Upstream sometimes adds
+   [Architectures](architectures.md#keeping-this-list-current). Upstream sometimes adds
    or drops build targets.
 4. Rebuild, run both validators.
-5. Note the change in [`CHANGELOG.md`](../CHANGELOG.md).
+5. Note the change in [`CHANGELOG.md`](https://github.com/eizedev/SpotConnect-Synology/blob/main/CHANGELOG.md).

@@ -204,5 +204,5 @@ build-all: clean-dist
 shellcheck:
 	shellcheck -s sh scripts/* info_changelog.sh build.sh WIZARD_UIFILES/*
 	# fetch-libstdcxx.sh is the one script that genuinely needs bash - see
-	# doc/CONVENTIONS.md. Everything else is POSIX sh, including build.sh.
+	# docs/conventions.md. Everything else is POSIX sh, including build.sh.
 	shellcheck -s bash fetch-libstdcxx.sh

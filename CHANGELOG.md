@@ -15,6 +15,13 @@ is left out of that text like any other subsection.
 
 ## [Unreleased]
 
+### Internal
+
+- The documentation moves to a website, [spotconnect-synology.eize.dev](https://spotconnect-synology.eize.dev/),
+  built from `docs/` with Zensical by the new `docs.yml` workflow. The pages from `doc/` move
+  to `docs/`, the README's sections move onto the site's pages, and the README keeps a short
+  introduction, the install steps and links to the site.
+
 ## [0.21.2-20261214] - 2026-12-14
 
 ### Changed
@@ -124,7 +131,7 @@ pre-release was waiting for.
   in [SpotConnect#83](https://github.com/philippe44/SpotConnect/issues/83) and knows of
   similar ones in the cspot library it builds on. The package does not restart it by
   itself; if your UPnP speakers disappear from Spotify, restart the package. See
-  [TROUBLESHOOTING](doc/TROUBLESHOOTING.md#upnp-speakers-disappear-from-spotify-after-a-few-days).
+  [Troubleshooting](https://spotconnect-synology.eize.dev/troubleshooting/#upnp-speakers-disappear-from-spotify-after-a-few-days).
 
 - **Sonos speakers with AirPlay 2 still appear as `Sonos-<id>+`** through `spotraop`, which
   names them after their host name and cannot recognise them as Sonos. If all your
@@ -260,4 +267,4 @@ Not part of the installed package, so none of this reaches Package Center.
 
 Where this package deliberately differs from AirConnect-Synology — no shared folder, no
 username/password option, a separate command line per binary, no DSM 5/6 line — is
-recorded in [doc/CONVENTIONS.md](doc/CONVENTIONS.md), with the reason for each.
+recorded in [Packaging conventions](https://spotconnect-synology.eize.dev/conventions/), with the reason for each.

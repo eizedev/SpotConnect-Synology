@@ -1,7 +1,7 @@
 # Configuration reference
 
-Most installations need nothing here. The wizard asks the only three questions that
-matter, and the shipped defaults are chosen so the package works without tuning.
+Most installations need nothing here. The wizard's three steps ask what matters,
+and the shipped defaults are chosen so the package works without tuning.
 
 There are two layers, and it is worth knowing which one to reach for:
 
@@ -19,10 +19,10 @@ either.
 
 ### Shared
 
-| Key                               | Default             | Meaning                                                                                                        |
-| --------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `SYNO_IP`                         | detected at install | Address both programs bind to. Change it if your NAS has several interfaces and discovery picks the wrong one. |
-| `SPOTCONNECT_CREDENTIALS_ENABLED` | `1`                 | Store reusable Spotify sign-ins. Set to `0` to stay in local-discovery-only mode. See the README.              |
+| Key                               | Default             | Meaning                                                                                                                |
+| --------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `SYNO_IP`                         | detected at install | Address both programs bind to. Change it if your NAS has several interfaces and discovery picks the wrong one.         |
+| `SPOTCONNECT_CREDENTIALS_ENABLED` | `1`                 | Store reusable Spotify sign-ins. Set to `0` to stay in local-discovery-only mode. See [Spotify sign-ins](sign-ins.md). |
 
 ### `spotupnp` (UPnP/DLNA speakers)
 
@@ -67,7 +67,8 @@ token anywhere in the model name.
 This covers `spotupnp` only. Sonos speakers with AirPlay 2 are still bridged by `spotraop`
 and show up under their host name, such as `Sonos-XXXXXXXXXXXX+`. `spotraop` has an option
 to exclude devices by name or host name (`-n`), but the package does not pass it, so they
-are not skipped ([#54](https://github.com/eizedev/SpotConnect-Synology/issues/54)). If all your AirPlay receivers are Sonos, switch `spotraop` off
+are not skipped ([#54](https://github.com/eizedev/SpotConnect-Synology/issues/54)).
+If all your AirPlay receivers are Sonos, switch `spotraop` off
 (`SPOTRAOP_ENABLED=0`).
 
 ## The two programs are not interchangeable
@@ -162,7 +163,7 @@ That discovers your players, writes the file and exits. Copy the parts you need 
 
 **The credentials directory.** Its path is derived, not read from the config, because a
 settable path invites pointing it at a shared folder — and reusable Spotify tokens must
-never sit in one. See the README for the full reasoning.
+never sit in one. See [Spotify sign-ins](sign-ins.md#where-the-tokens-are-kept) for the full reasoning.
 
 **Spotify username and password.** Upstream accepts `-U`/`-P`; this package does not
 expose them. Anything on a process's command line is readable by every local user through

@@ -8,8 +8,8 @@ conventions. Both wrap pre-built binaries from a
 fix found on real hardware for one is usually a fix for the other, and keeping the two
 alike is what makes that transfer cheap.
 
-**[AirConnect-Synology's doc/CONVENTIONS.md](https://github.com/eizedev/AirConnect-Synology/blob/HEAD/doc/CONVENTIONS.md)
-describes the shared part, and is the reference.** This page lists only where this
+**[AirConnect-Synology's packaging conventions](https://github.com/eizedev/AirConnect-Synology/blob/HEAD/docs/development/conventions.md)
+describe the shared part, and are the reference.** This page lists only where this
 repository departs from it, and why. If something here contradicts that document without
 appearing below, that is a bug in one of the two — please open an issue rather than
 guessing which one is right.
@@ -76,10 +76,10 @@ that does not sort above the pinned one, opens the bump pull request with a warn
 name: changelog links use `blob/HEAD`, which resolves to whichever branch a repository
 calls its default.
 
-**An extra document, `doc/OVERVIEW.md`.** What AirConnect does is clear from one sentence.
-What a Spotify Connect bridge does, and why you might want one when your speakers already
-appear in the Spotify app via AirConnect, is not — so the reasoning gets its own page
-instead of a longer README.
+**An extra page, [SpotConnect or AirConnect](airconnect.md).** What AirConnect does is clear
+from one sentence. What a Spotify Connect bridge does, and why you might want one when your
+speakers already appear in the Spotify app via AirConnect, is not — so the reasoning gets its
+own page instead of a longer README.
 
 ## Not differences, just gaps
 
