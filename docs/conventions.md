@@ -8,8 +8,8 @@ conventions. Both wrap pre-built binaries from a
 fix found on real hardware for one is usually a fix for the other, and keeping the two
 alike is what makes that transfer cheap.
 
-**[AirConnect-Synology's doc/CONVENTIONS.md](https://github.com/eizedev/AirConnect-Synology/blob/HEAD/doc/CONVENTIONS.md)
-describes the shared part, and is the reference.** This page lists only where this
+**[AirConnect-Synology's packaging conventions](https://github.com/eizedev/AirConnect-Synology/blob/HEAD/docs/development/conventions.md)
+describe the shared part, and are the reference.** This page lists only where this
 repository departs from it, and why. If something here contradicts that document without
 appearing below, that is a bug in one of the two — please open an issue rather than
 guessing which one is right.

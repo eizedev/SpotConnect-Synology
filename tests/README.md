@@ -78,7 +78,7 @@ The keys a fresh install writes are read from `postinst`, so a key added there w
 backfill in `postupgrade` fails the run. The two scenarios that make a copy fail through
 file permissions are skipped when running as root.
 
-Ported from AirConnect-Synology, whose `doc/CONVENTIONS.md` ("Updates") holds the rule it
+Ported from AirConnect-Synology, whose `docs/development/conventions.md` ("Updates") holds the rule it
 checks. Run it with `sh tests/upgrade_state.sh`; it needs nothing but a POSIX shell.
 
 ## Not covered here

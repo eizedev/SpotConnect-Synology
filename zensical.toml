@@ -1,6 +1,6 @@
 [project]
 site_name = "SpotConnect for Synology"
-site_description = "Spotify Connect for UPnP/Sonos and AirPlay speakers on Synology NAS and Router — your NAS holds the stream, not your phone"
+site_description = "Spotify Connect for UPnP/DLNA and AirPlay speakers on a Synology NAS — your NAS holds the stream, not your phone"
 site_url = "https://spotconnect-synology.eize.dev/"
 repo_url = "https://github.com/eizedev/SpotConnect-Synology"
 repo_name = "eizedev/SpotConnect-Synology"

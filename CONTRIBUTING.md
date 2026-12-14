@@ -46,7 +46,7 @@ uv run --no-project --with-requirements <brand>/docs-site/requirements.txt zensi
 ## Conventions
 
 Packaging conventions are shared with the sibling project
-[AirConnect-Synology](https://github.com/eizedev/AirConnect-Synology/blob/HEAD/doc/CONVENTIONS.md);
+[AirConnect-Synology](https://github.com/eizedev/AirConnect-Synology/blob/HEAD/docs/development/conventions.md);
 [Packaging conventions](https://spotconnect-synology.eize.dev/conventions/) records where this
 repository deliberately departs from them, and why. The short version:
 
