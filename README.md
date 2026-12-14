@@ -12,11 +12,10 @@
 
 **Your old speakers, in the Spotify app, as real devices.**
 
-A Synology package for [SpotConnect](https://github.com/philippe44/SpotConnect): it makes
-UPnP/DLNA and AirPlay speakers appear in Spotify as genuine **Spotify Connect** devices.
-Your NAS holds the stream, not your phone — so the music keeps playing when you walk out
-of the door, and anyone in the house can take over from any Spotify app, Android
-included.
+A Synology package for [SpotConnect](https://github.com/philippe44/SpotConnect) that turns
+UPnP/DLNA and AirPlay speakers into real **Spotify Connect** devices. Your NAS holds the
+stream, not your phone: the music keeps playing when you leave, and anyone in the house
+can take over from any Spotify app.
 
 **Documentation: [spotconnect-synology.eize.dev](https://spotconnect-synology.eize.dev/)**
 
@@ -37,6 +36,7 @@ included.
 3. Open Spotify: your speakers appear with a `+`, such as `Living Room+`. Play to each
    one once so it stays signed in. The NAS and the speakers must share one layer-2
    network: discovery does not cross VLANs or guest networks.
+   Spotify Premium is probably required.
 
 Step by step, with screenshots: [Install](https://spotconnect-synology.eize.dev/install/).
 
@@ -58,10 +58,7 @@ work and carry upstream's own MIT license, bundled in every package.
 
 ## Credits
 
-- [philippe44](https://github.com/philippe44) for
-  [SpotConnect](https://github.com/philippe44/SpotConnect) — this package is only the
-  Synology wrapper around it.
-- [cspot](https://github.com/feelfreelinux/cspot) for the Spotify Connect implementation
-  underneath.
-- Sibling project: [AirConnect-Synology](https://github.com/eizedev/AirConnect-Synology),
-  whose packaging this is built on.
+SpotConnect is the work of [philippe44](https://github.com/philippe44/SpotConnect); this
+repository only packages it for Synology. It builds on
+[cspot](https://github.com/feelfreelinux/cspot) for Spotify Connect and on the packaging
+of the sibling project [AirConnect-Synology](https://github.com/eizedev/AirConnect-Synology).

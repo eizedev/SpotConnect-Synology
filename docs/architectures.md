@@ -55,8 +55,8 @@ The device's libstdc++ is too old for spotupnp; using the copy bundled with the 
 Only libstdc++ is bundled, never the C library: the device's own glibc is what matches its
 kernel. The library comes from the same toolchain that builds the SpotConnect binaries;
 see
-[`src/dsm7/libstdcxx-licence/README.md`](https://github.com/eizedev/SpotConnect-Synology/blob/main/src/dsm7/libstdcxx-licence/README.md) for its
-licence (GPLv3 with the GCC Runtime Library Exception) and source.
+[`src/dsm7/libstdcxx-licence/README.md`](https://github.com/eizedev/SpotConnect-Synology/blob/main/src/dsm7/libstdcxx-licence/README.md)
+for its licence (GPLv3 with the GCC Runtime Library Exception) and source.
 
 **No bundled library for `arm`, `armv5` or `powerpc`**, for different reasons:
 

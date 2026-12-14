@@ -19,9 +19,9 @@ either.
 
 ### Shared
 
-| Key                               | Default             | Meaning                                                                                                        |
-| --------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `SYNO_IP`                         | detected at install | Address both programs bind to. Change it if your NAS has several interfaces and discovery picks the wrong one. |
+| Key                               | Default             | Meaning                                                                                                                |
+| --------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `SYNO_IP`                         | detected at install | Address both programs bind to. Change it if your NAS has several interfaces and discovery picks the wrong one.         |
 | `SPOTCONNECT_CREDENTIALS_ENABLED` | `1`                 | Store reusable Spotify sign-ins. Set to `0` to stay in local-discovery-only mode. See [Spotify sign-ins](sign-ins.md). |
 
 ### `spotupnp` (UPnP/DLNA speakers)

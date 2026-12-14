@@ -20,9 +20,9 @@
    [latest release](https://github.com/eizedev/SpotConnect-Synology/releases/latest).
 
 [Architectures](architectures.md) has the full list of platform codes and explains the
-`-static` variant. Older DSM 7 releases are covered: the package brings the newer C++
-library SpotConnect needs and switches to it by itself. If your device cannot run it, the
-package says so in plain words when it starts.
+`-static` variant. Older DSM 7 releases on `x86_64`, `x86` and `aarch64` are covered: the
+package brings the newer C++ library SpotConnect needs and switches to it by itself. If
+your device cannot run it, the package says so in plain words when it starts.
 
 ## Install the package
 
@@ -32,20 +32,17 @@ package says so in plain words when it starts.
    Synology developer certificate. Continue.
 4. Choose which programs to install. If you are not sure, keep the default and install
    both; each one simply ignores speakers that are not its kind.
-
-    ![Choosing which bridges to install](assets/install_selection.png)
+   ![Choosing which bridges to install](assets/install_selection.png)
 
 5. Confirm the address to bind to and the UPnP port. Both are pre-filled — the IP with
    your NAS's primary address, the port with a value chosen to stay clear of AirConnect
    on the same NAS.
-
-    ![Connection properties](assets/install_connection.png)
+   ![Connection properties](assets/install_connection.png)
 
 6. Leave **Keep my speakers signed in** ticked unless you have a reason not to. This is
    what lets a speaker stay in your Spotify device list when no Spotify app is nearby.
    No password is involved — see [Spotify sign-ins](sign-ins.md).
-
-    ![Keeping your speakers signed in](assets/install_signin.png)
+   ![Keeping your speakers signed in](assets/install_signin.png)
 
 7. Finish, and start the package if it did not start by itself.
 

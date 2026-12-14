@@ -35,8 +35,9 @@ separately in the PR template.
 
 The website is built from `docs/` with [Zensical](https://zensical.org/) and the shared
 design from [eizedev/brand](https://github.com/eizedev/brand) (`docs-site/`); the `docs.yml`
-workflow builds every pull request and publishes `main`. To preview a change, copy
-`docs-site/site.css` from eizedev/brand to `docs/assets/site.css`, then run:
+workflow builds every pull request and publishes `main`. To preview a change, you need
+[uv](https://docs.astral.sh/uv/) and a clone of eizedev/brand: copy its `docs-site/site.css`
+to `docs/assets/site.css`, then run (with `<brand>` the path of that clone):
 
 ```sh
 uv run --no-project --with-requirements <brand>/docs-site/requirements.txt zensical serve
@@ -50,7 +51,7 @@ Packaging conventions are shared with the sibling project
 repository deliberately departs from them, and why. The short version:
 
 - **Conventional Commits**: `feat:`, `fix:`, `docs:`, `ci:`, `build:`, `test:`, `chore:`.
-  Scopes used here are `dsm7`, `ci`, `doc`, `pkg`.
+  Scopes used here are `dsm7`, `ci`, `docs`, `pkg`.
 - **Feature branches**, named after the commit type they carry (`fix/...`, `docs/...`).
 - **Everything in this repository is English** — code, comments, docs, wizard text,
   commit messages.
