@@ -28,6 +28,8 @@ can take over from any Spotify app.
 
 ## Install
 
+You need DSM 7 or newer and, probably, Spotify Premium.
+
 1. Download the `.spk` for your architecture from the
    [latest release](https://github.com/eizedev/SpotConnect-Synology/releases/latest) —
    `x86_64` for any recent Intel/AMD-based NAS. Not sure? See
@@ -36,7 +38,6 @@ can take over from any Spotify app.
 3. Open Spotify: your speakers appear with a `+`, such as `Living Room+`. Play to each
    one once so it stays signed in. The NAS and the speakers must share one layer-2
    network: discovery does not cross VLANs or guest networks.
-   Spotify Premium is probably required.
 
 Step by step, with screenshots: [Install](https://spotconnect-synology.eize.dev/install/).
 

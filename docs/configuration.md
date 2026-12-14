@@ -1,7 +1,7 @@
 # Configuration reference
 
-Most installations need nothing here. The wizard asks the only three questions that
-matter, and the shipped defaults are chosen so the package works without tuning.
+Most installations need nothing here. The wizard's three steps ask what matters,
+and the shipped defaults are chosen so the package works without tuning.
 
 There are two layers, and it is worth knowing which one to reach for:
 
