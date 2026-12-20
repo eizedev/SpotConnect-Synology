@@ -37,7 +37,8 @@ The website is built from `docs/` with [Zensical](https://zensical.org/) and the
 design from [eizedev/brand](https://github.com/eizedev/brand) (`docs-site/`); the `docs.yml`
 workflow builds every pull request and publishes `main`. To preview a change, you need
 [uv](https://docs.astral.sh/uv/) and a clone of eizedev/brand: copy its `docs-site/site.css`
-to `docs/assets/site.css`, then run (with `<brand>` the path of that clone):
+to `docs/assets/site.css` and its `docs-site/partials/copyright.html` to
+`overrides/partials/copyright.html`, then run (with `<brand>` the path of that clone):
 
 ```sh
 uv run --no-project --with-requirements <brand>/docs-site/requirements.txt zensical serve
