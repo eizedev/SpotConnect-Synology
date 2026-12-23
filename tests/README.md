@@ -10,7 +10,7 @@ so they run in CI without any install step. None needs a Synology device.
 | `start_stop_status.sh` | What `status`/`stop`/`start` report and do when the config is missing, one program died, both are switched off, or a foreign process has the same name.                                                                                                                                                                                                                                                             |
 | `validate_spk.sh`      | A built `.spk` has every required member; an `INFO` whose mandatory fields (`package`, `version`, `description`, `arch`, `maintainer`, `os_min_ver`, `changelog`) are all non-empty and free of unsubstituted `#PLACEHOLDER#`s; executable payload binaries; a bundled libstdc++ matching the package's architecture, with its licence, where one is present; lifecycle scripts with shebangs; and valid icon PNGs. |
 | `start_binaries.sh`    | Upstream's programs start, stay up and report the version the package claims (x86_64 and x86 only).                                                                                                                                                                                                                                                                                                                 |
-| `info_changelog.sh`    | The "What's New" text covers every upstream version since the previous package, not only the bundled one.                                                                                                                                                                                                                                                                                                           |
+| `info_changelog.sh`    | The "What's New" text covers every upstream version since the last different one, not only the bundled.                                                                                                                                                                                                                                                                                                             |
 
 ## Why these exist
 
@@ -62,10 +62,13 @@ Starts `spotupnp` and `spotraop` from the pinned upstream release without a conf
 runs programs this repository does not build.
 
 An x86_64 runner can start the `x86_64`, `x86_64-static` and `x86-static` builds. Not
-covered: the ARM, PowerPC and dynamic `x86` builds, the options `start-stop-status` passes,
-and playback, which needs a speaker.
+covered: the ARM, PowerPC and dynamic `x86` builds, the bundled libstdc++ (the
+runner has its own), the options `start-stop-status` passes, and playback, which needs a
+speaker.
 
 ```sh
+src/dsm7/fetch-upstream.sh
+chmod +x src/dsm7/bin/*-linux-x86_64
 VERSION=$(jq -r .version upstream.json)
 sh tests/start_binaries.sh "$VERSION" src/dsm7/bin/spotupnp-linux-x86_64 src/dsm7/bin/spotraop-linux-x86_64
 ```

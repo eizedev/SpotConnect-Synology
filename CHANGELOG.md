@@ -17,9 +17,9 @@ is left out of that text like any other subsection.
 
 ### Changed
 
-- **"What's New" now lists the SpotConnect changes of every version since the previous
-  package.** It showed only the bundled version's own entries, so an update from 0.21.2 to
-  0.21.5 would have left out 0.21.3 and 0.21.4.
+- **"What's New" now lists the SpotConnect changes of every version since the last
+  different one a package bundled.** It showed only the bundled version's own entries, so
+  an update from 0.21.2 to 0.21.5 would have left out 0.21.3 and 0.21.4.
 
 ### Internal
 
@@ -29,8 +29,9 @@ is left out of that text like any other subsection.
   introduction, the install steps and links to the site.
 - CI starts `spotupnp` and `spotraop` (x86 builds) and stops the release when one does not
   stay up or reports another version than the package. After an update pull request is
-  merged, all checks run before the release is tagged. Both this and the "What's New"
-  change are shared with AirConnect-Synology.
+  merged, all checks run before the release is tagged. Both programs that CI starts and
+  those it packages come from the new `fetch-upstream.sh`, which checks the download first.
+  These changes and the "What's New" one are shared with AirConnect-Synology.
 
 ## [0.21.2-20261214] - 2026-12-14
 
