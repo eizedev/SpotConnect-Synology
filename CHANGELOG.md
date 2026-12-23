@@ -15,6 +15,8 @@ is left out of that text like any other subsection.
 
 ## [Unreleased]
 
+## [0.21.5-20261223] - 2026-12-23
+
 ### Changed
 
 - **"What's New" now also lists the changes of SpotConnect versions that were skipped between
