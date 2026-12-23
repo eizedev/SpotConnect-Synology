@@ -27,7 +27,7 @@ make shellcheck
 ../../tests/validate_spk.sh dist/*.spk
 ```
 
-Both validators are dependency-free and need no Synology device. What they cannot tell
+The checks in [tests/](tests/README.md) need no Synology device. What they cannot tell
 you is whether the thing actually works, which is why real-hardware testing is called out
 separately in the PR template.
 
