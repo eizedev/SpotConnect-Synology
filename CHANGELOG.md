@@ -27,8 +27,10 @@ is left out of that text like any other subsection.
   built from `docs/` with Zensical by the new `docs.yml` workflow. The pages from `doc/` move
   to `docs/`, the README's sections move onto the site's pages, and the README keeps a short
   introduction, the install steps and links to the site.
-- CI starts `spotupnp` and `spotraop` from the `x86_64` packages and stops the release when
-  one does not stay up or reports another version than the package.
+- CI starts `spotupnp` and `spotraop` (x86 builds) and stops the release when one does not
+  stay up or reports another version than the package. After an update pull request is
+  merged, all checks run before the release is tagged. Both this and the "What's New"
+  change are shared with AirConnect-Synology.
 
 ## [0.21.2-20261214] - 2026-12-14
 

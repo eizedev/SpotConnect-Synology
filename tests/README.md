@@ -9,7 +9,7 @@ so they run in CI without any install step. None needs a Synology device.
 | `upgrade_state.sh`     | What an update does to an existing installation: settings, edited `config-*.xml`, stored Spotify sign-ins and their directory mode, the "forget sign-ins" choice, backfilling keys an older config lacks, and refusing the update when the settings cannot be carried over.                                                                                                                                         |
 | `start_stop_status.sh` | What `status`/`stop`/`start` report and do when the config is missing, one program died, both are switched off, or a foreign process has the same name.                                                                                                                                                                                                                                                             |
 | `validate_spk.sh`      | A built `.spk` has every required member; an `INFO` whose mandatory fields (`package`, `version`, `description`, `arch`, `maintainer`, `os_min_ver`, `changelog`) are all non-empty and free of unsubstituted `#PLACEHOLDER#`s; executable payload binaries; a bundled libstdc++ matching the package's architecture, with its licence, where one is present; lifecycle scripts with shebangs; and valid icon PNGs. |
-| `start_binaries.sh`    | The programs from the `x86_64` packages start, stay up and report the version the package claims.                                                                                                                                                                                                                                                                                                                   |
+| `start_binaries.sh`    | Upstream's programs start, stay up and report the version the package claims (x86_64 and x86 only).                                                                                                                                                                                                                                                                                                                 |
 | `info_changelog.sh`    | The "What's New" text covers every upstream version since the previous package, not only the bundled one.                                                                                                                                                                                                                                                                                                           |
 
 ## Why these exist
@@ -56,13 +56,18 @@ output, nothing more.
 
 ## `start_binaries.sh`
 
-Starts `spotupnp` and `spotraop` without a config, waits 10 seconds, and checks that each
-is still running and reports the version from `upstream.json`. CI runs on x86_64, so the
-ARM and PowerPC programs are not started. The runner's own libstdc++ is used, not the
-bundled one.
+Starts `spotupnp` and `spotraop` from the pinned upstream release without a config, waits
+10 seconds, and checks that each is still running and reports the version from
+`upstream.json`. CI does this in a job of its own with a read-only token, because it
+runs programs this repository does not build.
+
+An x86_64 runner can start the `x86_64`, `x86_64-static` and `x86-static` builds. Not
+covered: the ARM, PowerPC and dynamic `x86` builds, the options `start-stop-status` passes,
+and playback, which needs a speaker.
 
 ```sh
-sh tests/start_binaries.sh 0.21.2 target/spotupnp target/spotraop
+VERSION=$(jq -r .version upstream.json)
+sh tests/start_binaries.sh "$VERSION" src/dsm7/bin/spotupnp-linux-x86_64 src/dsm7/bin/spotraop-linux-x86_64
 ```
 
 ## `info_changelog.sh`

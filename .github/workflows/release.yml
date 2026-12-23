@@ -23,7 +23,37 @@ permissions:
   contents: read
 
 jobs:
+  # Runs upstream's programs, so it gets a read-only token and no stored
+  # credentials, and shares nothing with the job that builds and publishes.
+  start:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.release_tag }}
+          persist-credentials: false
+
+      - name: Start the pinned programs
+        run: |
+          VERSION=$(jq -r .version upstream.json)
+          curl -fsSL -o /tmp/upstream.zip \
+            "https://github.com/philippe44/SpotConnect/releases/download/$(jq -r .tag upstream.json)/$(jq -r .asset upstream.json)"
+          echo "$(jq -r .sha256 upstream.json)  /tmp/upstream.zip" | sha256sum -c -
+          # The builds an x86_64 runner can start without extra libraries.
+          set --
+          for app in spotupnp spotraop; do
+            for arch in x86_64 x86_64-static x86-static; do
+              set -- "$@" "/tmp/upstream/${app}-linux-${arch}"
+            done
+          done
+          unzip -q /tmp/upstream.zip -d /tmp/upstream
+          chmod +x "$@"
+          sh tests/start_binaries.sh "$VERSION" "$@"
+
   build:
+    needs: start
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -169,14 +199,11 @@ jobs:
       - name: Build packages for all architectures
         run: cd "${GITHUB_WORKSPACE}"/src/dsm7 && make build-all
 
-      - name: Validate built packages (structure, ELF, start)
-        env:
-          UPSTREAM_VERSION: ${{ steps.upstream.outputs.version }}
+      - name: Validate built packages (structure + ELF)
         run: |
           ls -l "${GITHUB_WORKSPACE}"/src/dsm7/dist/
           FAIL=0
           COUNT=0
-          STARTED=0
           # Iterates over what build-all actually produced rather than a
           # second hand-maintained architecture list, which would go stale.
           # The arch comes from the filename; the trailing -[0-9] marks
@@ -194,13 +221,6 @@ jobs:
             tar -xzf "$workdir/package.tgz" -C "$workdir"
             python3 tests/validate_elf.py --arch "${arch}" \
               "$workdir/spotupnp" "$workdir/spotraop" || FAIL=1
-            # The runner is x86_64, so these are the ones it can start.
-            case "$arch" in
-            x86_64 | x86_64-static)
-              STARTED=$((STARTED + 1))
-              sh tests/start_binaries.sh "$UPSTREAM_VERSION" "$workdir/spotupnp" "$workdir/spotraop" || FAIL=1
-              ;;
-            esac
             # The architectures pinned in libstdcxx.json must ship the bundled
             # libstdc++ in their dynamic package, and nothing else may. Read
             # from the pin file itself so the two cannot drift apart - and so
@@ -222,10 +242,6 @@ jobs:
           echo "Validated ${COUNT} package(s); the Makefile defines ${EXPECTED} architecture(s)."
           if [ "$COUNT" -ne "$EXPECTED" ]; then
             echo "::error::Built ${COUNT} .spk file(s) but the Makefile defines ${EXPECTED} architectures - build-all likely skipped one."
-            FAIL=1
-          fi
-          if [ "$STARTED" -eq 0 ]; then
-            echo "::error::No x86_64 package was started - was the architecture renamed?"
             FAIL=1
           fi
           exit "$FAIL"
@@ -260,7 +276,9 @@ jobs:
       - name: Upload packages as build artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: packages
+          # upstream-check.yml runs this workflow twice in one run, and an
+          # artifact name can only be used once per run.
+          name: packages${{ inputs.release_tag && '-release' || '' }}
           path: src/dsm7/dist/
           if-no-files-found: error
           retention-days: 7

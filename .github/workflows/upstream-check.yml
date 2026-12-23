@@ -1,14 +1,17 @@
 ---
 name: Upstream SpotConnect version bump
 
-# Human-in-the-loop upstream update flow, in three stages:
+# Human-in-the-loop upstream update flow, in four stages:
 #   1. check-for-update: weekly, compares the pinned version in
 #      upstream.json against philippe44/SpotConnect's latest release. If it
 #      is newer, computes the new checksum and opens a PR - never merges.
-#   2. tag: runs when a PR touching upstream.json is merged to main by a
+#   2. verify: runs when a PR that touched upstream.json is merged. Calls
+#      release.yml without a tag, so it builds and checks but publishes
+#      nothing.
+#   3. tag: runs when a PR touching upstream.json is merged to main by a
 #      human. Updates CHANGELOG.md and pushes the next release tag - unless
 #      the merge left version and checksum unchanged, which only moves the pin.
-#   3. release: calls release.yml directly as a reusable workflow, rather
+#   4. release: calls release.yml directly as a reusable workflow, rather
 #      than relying on the tag push to trigger it. A tag pushed with the
 #      default GITHUB_TOKEN does not trigger other workflows' `on: push:
 #      tags` - GitHub suppresses that to prevent recursive runs - so the
@@ -149,6 +152,9 @@ jobs:
             if [ "$RELEASE_ON_MERGE" = true ]; then
               echo "**This PR does not auto-merge.** Review the upstream changes, then merge"
               echo "manually - merging tags and publishes a new SpotConnect-Synology release."
+              echo
+              echo "**CI does not start by itself on this PR.** Approve the workflow runs and wait"
+              echo "until they are green: they start the new programs."
             else
               echo "**This PR does not auto-merge.** Merging only updates the pin; no release is published."
             fi
@@ -186,7 +192,18 @@ jobs:
           commit-message: "chore(upstream): bump pinned SpotConnect to ${{ steps.check.outputs.new_version }}"
           body-path: /tmp/pr_body.md
 
+  # Builds, validates and starts everything before the tag exists. A failure
+  # then leaves no tag and no CHANGELOG.md section for a release that was never
+  # published. To release after a fix, tag by hand.
+  verify:
+    if: github.event_name == 'pull_request' && github.event.pull_request.merged == true
+    uses: ./.github/workflows/release.yml
+    permissions:
+      contents: write
+      discussions: write
+
   tag:
+    needs: verify
     if: github.event_name == 'pull_request' && github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     permissions:
