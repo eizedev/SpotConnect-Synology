@@ -10,7 +10,7 @@ so they run in CI without any install step. None needs a Synology device.
 | `start_stop_status.sh` | What `status`/`stop`/`start` report and do when the config is missing, one program died, both are switched off, or a foreign process has the same name.                                                                                                                                                                                                                                                             |
 | `validate_spk.sh`      | A built `.spk` has every required member; an `INFO` whose mandatory fields (`package`, `version`, `description`, `arch`, `maintainer`, `os_min_ver`, `changelog`) are all non-empty and free of unsubstituted `#PLACEHOLDER#`s; executable payload binaries; a bundled libstdc++ matching the package's architecture, with its licence, where one is present; lifecycle scripts with shebangs; and valid icon PNGs. |
 | `start_binaries.sh`    | Upstream's programs start, stay up and report the version the package claims (x86_64 and x86 only).                                                                                                                                                                                                                                                                                                                 |
-| `info_changelog.sh`    | The "What's New" text covers every upstream version since the last different one, not only the bundled.                                                                                                                                                                                                                                                                                                             |
+| `info_changelog.sh`    | The "What's New" text covers every upstream version since the last package with another one.                                                                                                                                                                                                                                                                                                                        |
 
 ## Why these exist
 
@@ -25,8 +25,9 @@ have caught it, because a corrupted file does not start with the ELF magic.
 `changelog` is generated at build time by `src/dsm7/info_changelog.sh` and is what Package
 Center shows as "What's New" next to an available update. It is built from the newest
 released section of this repository's `CHANGELOG.md` plus upstream's entries for every
-version since the one the previous package bundled, so an empty or missing one means the build lost that text - which is why
-`validate_spk.sh` treats it as mandatory rather than optional.
+version since the last different one a package bundled. An empty or missing one means the
+build lost that text, which is why `validate_spk.sh` treats it as mandatory rather than
+optional.
 
 ## Usage
 

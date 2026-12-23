@@ -17,9 +17,9 @@ is left out of that text like any other subsection.
 
 ### Changed
 
-- **"What's New" now lists the SpotConnect changes of every version since the last
-  different one a package bundled.** It showed only the bundled version's own entries, so
-  an update from 0.21.2 to 0.21.5 would have left out 0.21.3 and 0.21.4.
+- **"What's New" now also lists the changes of SpotConnect versions that were skipped between
+  two packages.** It showed only the bundled version's own entries, so an update from 0.21.2
+  to 0.21.5 would have left out 0.21.3 and 0.21.4.
 
 ### Internal
 
