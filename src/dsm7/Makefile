@@ -202,7 +202,7 @@ build-all: clean-dist
 
 .PHONY: shellcheck
 shellcheck:
-	shellcheck -s sh scripts/* info_changelog.sh build.sh WIZARD_UIFILES/*
+	shellcheck -s sh scripts/* fetch-upstream.sh info_changelog.sh build.sh WIZARD_UIFILES/*
 	# fetch-libstdcxx.sh is the one script that genuinely needs bash - see
 	# docs/conventions.md. Everything else is POSIX sh, including build.sh.
 	shellcheck -s bash fetch-libstdcxx.sh

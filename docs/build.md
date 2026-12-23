@@ -18,25 +18,18 @@ The pinned upstream release is recorded in
 the release the files come from, `asset` the zip in it, and `sha256` its checksum. The
 commands below read all three from there, so there is nothing to fill in.
 
-Download that asset from
-[upstream's releases](https://github.com/philippe44/SpotConnect/releases), **verify the
-checksum**, and extract the Linux binaries into `src/dsm7/bin/`:
+`fetch-upstream.sh` downloads that asset, checks it against the pinned checksum and unpacks
+it into `src/dsm7/bin/`. It needs `curl`, `jq` and `unzip`:
 
 ```sh
-cd src/dsm7/bin
-TAG=$(jq -r .tag ../../../upstream.json)
-ASSET=$(jq -r .asset ../../../upstream.json)
-curl -L -O "https://github.com/philippe44/SpotConnect/releases/download/${TAG}/${ASSET}"
-shasum -a 256 "${ASSET}"   # must match sha256 in upstream.json
-unzip -o "${ASSET}" 'spotupnp-linux-*' 'spotraop-linux-*'
-rm "${ASSET}"
+src/dsm7/fetch-upstream.sh
 ```
 
 `src/dsm7/bin/` is git-ignored; binaries are never committed.
 
-The checksum step is not ceremony. The sibling project shipped a release whose binaries
-had been silently corrupted during unzip by its download tooling, and nobody noticed until
-users reported it.
+The checksum is not ceremony. The sibling project shipped a release whose binaries had been
+silently corrupted during unzip by its download tooling, and nobody noticed until users
+reported it.
 
 ## Building
 

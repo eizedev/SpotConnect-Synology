@@ -1,7 +1,7 @@
 # Tests
 
-Two validators and two lifecycle simulations, all dependency-free so they run in CI without
-any install step. None needs a Synology device.
+Checks of the built packages and simulations of what DSM does with them, all dependency-free
+so they run in CI without any install step. None needs a Synology device.
 
 | Script                 | Checks                                                                                                                                                                                                                                                                                                                                                                                                              |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -9,10 +9,12 @@ any install step. None needs a Synology device.
 | `upgrade_state.sh`     | What an update does to an existing installation: settings, edited `config-*.xml`, stored Spotify sign-ins and their directory mode, the "forget sign-ins" choice, backfilling keys an older config lacks, and refusing the update when the settings cannot be carried over.                                                                                                                                         |
 | `start_stop_status.sh` | What `status`/`stop`/`start` report and do when the config is missing, one program died, both are switched off, or a foreign process has the same name.                                                                                                                                                                                                                                                             |
 | `validate_spk.sh`      | A built `.spk` has every required member; an `INFO` whose mandatory fields (`package`, `version`, `description`, `arch`, `maintainer`, `os_min_ver`, `changelog`) are all non-empty and free of unsubstituted `#PLACEHOLDER#`s; executable payload binaries; a bundled libstdc++ matching the package's architecture, with its licence, where one is present; lifecycle scripts with shebangs; and valid icon PNGs. |
+| `start_binaries.sh`    | Upstream's programs start, stay up and report the version the package claims (x86_64 and x86 only).                                                                                                                                                                                                                                                                                                                 |
+| `info_changelog.sh`    | The "What's New" text covers every upstream version since the last package with another one.                                                                                                                                                                                                                                                                                                                        |
 
 ## Why these exist
 
-Both are carried over from AirConnect-Synology, where their absence had a
+The two validators are carried over from AirConnect-Synology, where their absence had a
 concrete cost: a 2024 release shipped binaries that `release-downloader`
 had silently corrupted while unzipping, and nothing in CI noticed until
 users reported it (that project's issue #107). `validate_elf.py` alone would
@@ -22,9 +24,10 @@ have caught it, because a corrupted file does not start with the ELF magic.
 
 `changelog` is generated at build time by `src/dsm7/info_changelog.sh` and is what Package
 Center shows as "What's New" next to an available update. It is built from the newest
-released section of this repository's `CHANGELOG.md` plus upstream's entries for the
-bundled version, so an empty or missing one means the build lost that text - which is why
-`validate_spk.sh` treats it as mandatory rather than optional.
+released section of this repository's `CHANGELOG.md` plus upstream's entries for every
+version since the last different one a package bundled. An empty or missing one means the
+build lost that text, which is why `validate_spk.sh` treats it as mandatory rather than
+optional.
 
 ## Usage
 
@@ -51,6 +54,31 @@ device's current DSM patch level rather than on its model, platform name or
 kernel version number - the same kernel/glibc combination that failed for
 users in 2023 ran fine when re-tested later. Treat the value as diagnostic
 output, nothing more.
+
+## `start_binaries.sh`
+
+Starts `spotupnp` and `spotraop` from the pinned upstream release without a config, waits
+10 seconds, and checks that each is still running and reports the version from
+`upstream.json`. CI does this in a job of its own with a read-only token, because it
+runs programs this repository does not build.
+
+An x86_64 runner can start the `x86_64`, `x86_64-static` and `x86-static` builds. Not
+covered: the ARM, PowerPC and dynamic `x86` builds, the bundled libstdc++ (the
+runner has its own), the options `start-stop-status` passes, and playback, which needs a
+speaker.
+
+```sh
+src/dsm7/fetch-upstream.sh
+chmod +x src/dsm7/bin/*-linux-x86_64
+VERSION=$(jq -r .version upstream.json)
+sh tests/start_binaries.sh "$VERSION" src/dsm7/bin/spotupnp-linux-x86_64 src/dsm7/bin/spotraop-linux-x86_64
+```
+
+## `info_changelog.sh`
+
+Runs `src/dsm7/info_changelog.sh` with prepared changelogs and checks which upstream
+versions end up in the text. Run it with `sh tests/info_changelog.sh`. It and
+`start_binaries.sh` are the same files as in AirConnect-Synology.
 
 ## `start_stop_status.sh`
 
@@ -83,7 +111,7 @@ checks. Run it with `sh tests/upgrade_state.sh`; it needs nothing but a POSIX sh
 
 ## Not covered here
 
-Runtime behaviour. Whether a speaker actually appears in the Spotify app,
+Runtime behaviour beyond the start. Whether a speaker actually appears in the Spotify app,
 whether playback survives the controlling phone leaving the network, and how
 much CPU re-encoding costs on an older NAS can only be answered on real
 hardware - see the project documentation for what has been verified on which
