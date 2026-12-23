@@ -157,6 +157,11 @@ jobs:
       - name: Check start-stop-status in the states an installation can be in
         run: sh tests/start_stop_status.sh
 
+      # A package often skips upstream versions (0.21.2 to 0.21.5); the
+      # "What's New" text has to cover all of them.
+      - name: Check which upstream versions What's New lists
+        run: sh tests/info_changelog.sh
+
       # No RELEASE_VERSION here on purpose: the Makefile reads the version
       # from upstream.json, the same field upstream-check.yml uses for the
       # release tag. Passing the tag instead would make the two disagree the
@@ -164,11 +169,14 @@ jobs:
       - name: Build packages for all architectures
         run: cd "${GITHUB_WORKSPACE}"/src/dsm7 && make build-all
 
-      - name: Validate built packages (structure + ELF)
+      - name: Validate built packages (structure, ELF, start)
+        env:
+          UPSTREAM_VERSION: ${{ steps.upstream.outputs.version }}
         run: |
           ls -l "${GITHUB_WORKSPACE}"/src/dsm7/dist/
           FAIL=0
           COUNT=0
+          STARTED=0
           # Iterates over what build-all actually produced rather than a
           # second hand-maintained architecture list, which would go stale.
           # The arch comes from the filename; the trailing -[0-9] marks
@@ -186,6 +194,13 @@ jobs:
             tar -xzf "$workdir/package.tgz" -C "$workdir"
             python3 tests/validate_elf.py --arch "${arch}" \
               "$workdir/spotupnp" "$workdir/spotraop" || FAIL=1
+            # The runner is x86_64, so these are the ones it can start.
+            case "$arch" in
+            x86_64 | x86_64-static)
+              STARTED=$((STARTED + 1))
+              sh tests/start_binaries.sh "$UPSTREAM_VERSION" "$workdir/spotupnp" "$workdir/spotraop" || FAIL=1
+              ;;
+            esac
             # The architectures pinned in libstdcxx.json must ship the bundled
             # libstdc++ in their dynamic package, and nothing else may. Read
             # from the pin file itself so the two cannot drift apart - and so
@@ -207,6 +222,10 @@ jobs:
           echo "Validated ${COUNT} package(s); the Makefile defines ${EXPECTED} architecture(s)."
           if [ "$COUNT" -ne "$EXPECTED" ]; then
             echo "::error::Built ${COUNT} .spk file(s) but the Makefile defines ${EXPECTED} architectures - build-all likely skipped one."
+            FAIL=1
+          fi
+          if [ "$STARTED" -eq 0 ]; then
+            echo "::error::No x86_64 package was started - was the architecture renamed?"
             FAIL=1
           fi
           exit "$FAIL"

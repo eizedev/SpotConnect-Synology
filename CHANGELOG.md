@@ -15,12 +15,20 @@ is left out of that text like any other subsection.
 
 ## [Unreleased]
 
+### Changed
+
+- **"What's New" now lists the SpotConnect changes of every version since the previous
+  package.** It showed only the bundled version's own entries, so an update from 0.21.2 to
+  0.21.5 would have left out 0.21.3 and 0.21.4.
+
 ### Internal
 
 - The documentation moves to a website, [spotconnect-synology.eize.dev](https://spotconnect-synology.eize.dev/),
   built from `docs/` with Zensical by the new `docs.yml` workflow. The pages from `doc/` move
   to `docs/`, the README's sections move onto the site's pages, and the README keeps a short
   introduction, the install steps and links to the site.
+- CI starts `spotupnp` and `spotraop` from the `x86_64` packages and stops the release when
+  one does not stay up or reports another version than the package.
 
 ## [0.21.2-20261214] - 2026-12-14
 
