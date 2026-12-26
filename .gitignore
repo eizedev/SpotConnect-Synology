@@ -10,6 +10,7 @@ src/dsm7/libstdcxx/
 # Documentation website build output and the design copied in by the build
 site/
 docs/assets/site.css
+docs/assets/image-zoom.js
 
 # Local AI assistant config/memory - must never be published in this public repo
 CLAUDE.md
